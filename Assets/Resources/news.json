@@ -1,0 +1,6 @@
+[
+  { "text": "CEO wins Nobel Peace Prize", "impact": 2.0, "duration": 10.0 },
+  { "text": "hit with a regulatory fine", "impact": -3.0, "duration": 15.0 },
+  { "text": "releases better-than-expected earnings", "impact": 1.5, "duration": 8.0 },
+  { "text": "factory fire reduces output", "impact": -2.5, "duration": 12.0 }
+]
