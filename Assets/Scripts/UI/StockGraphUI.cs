@@ -1,6 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 [RequireComponent(typeof(CanvasRenderer))]
 public class StockGraphUI : MaskableGraphic
@@ -15,7 +15,7 @@ public class StockGraphUI : MaskableGraphic
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();
-        
+
         if (stockManager == null)
             return;
         if (stockManager.selectedStock == null)

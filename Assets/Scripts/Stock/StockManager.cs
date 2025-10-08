@@ -1,17 +1,21 @@
 using UnityEngine;
-using System.Collections.Generic;
 using TMPro;
+using System.Collections.Generic;
+using System;
 
 public class StockManager : MonoBehaviour
 {
+    // events
+    public event Action<Stock, Stock, float> OnSelectStock;
+    public event Action<float> OnStockPriceChange;
+
+    // variables
     public bool paused = false;
     public static StockManager Instance;
     public List<Stock> stocks = new List<Stock>();
     public Stock selectedStock;
     public float updateInterval = 1f;
     private float timer = 0f;
-    public StockGraphUI stockGraphUI;
-    public TMP_Text stockNameLabel;
 
     void Awake()
     {
@@ -38,32 +42,17 @@ public class StockManager : MonoBehaviour
             {
                 stock.NextPrice(); // updates internal prices list
             }
+
+            OnStockPriceChange?.Invoke(selectedStock.CurrentPrice);
         }
     }
 
     public void SelectStock(int index)
     {
-        // deactivate all currently selected stock's log entries
-        foreach (var logEntry in selectedStock.logEntries)
-        {
-            logEntry.SetActive(false);
-        }
-
-        if (index < 0 || index >= stocks.Count)
-        {
-            Debug.LogWarning($"Stock index {index} is out of range.");
-            return;
-        }
-
+        Stock previousStock = selectedStock;
         selectedStock = stocks[index];
-        stockNameLabel.text = selectedStock.Name;
-        Debug.Log($"Selected stock: {selectedStock.Name}");
-        stockGraphUI.RedrawGraph();
-
-        foreach (var logEntry in selectedStock.logEntries)
-        {
-            logEntry.SetActive(true);
-        }
+        float stockHoldings = PlayerManager.Instance.GetStockHoldings(selectedStock);
+        OnSelectStock?.Invoke(previousStock, selectedStock, stockHoldings);
     }
 
     void InitializeStocks()

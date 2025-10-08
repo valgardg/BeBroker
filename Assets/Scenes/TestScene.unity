@@ -662,9 +662,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2127153819}
-        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
-        m_MethodName: SellSharesByDollarAmount
+      - m_Target: {fileID: 712064069}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TriggerSellSharesByDollarAmount
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1095,10 +1095,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2127153819}
-        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
-        m_MethodName: SellShares
-        m_Mode: 4
+      - m_Target: {fileID: 712064069}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TriggerSellWholeShares
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1176,8 +1176,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   paused: 0
   updateInterval: 1
-  stockGraphUI: {fileID: 327865699}
-  stockNameLabel: {fileID: 1255440736}
 --- !u!4 &283496529
 Transform:
   m_ObjectHideFlags: 0
@@ -1973,6 +1971,60 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 686303341}
   m_CullTransparentMesh: 1
+--- !u!1 &712064068
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 712064070}
+  - component: {fileID: 712064069}
+  m_Layer: 0
+  m_Name: UIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &712064069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712064068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68d5a940d6a256348bff07273f7d6bc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BuyLogPrefab: {fileID: 7083956161532583595, guid: 689ba4753723449fb828d56fb414851a, type: 3}
+  SellLogPrefab: {fileID: 70034320562784826, guid: 2d5cfda1ca6a44e8aaba604d9adfb608, type: 3}
+  stockLogsPanel: {fileID: 1238173179}
+  stockGraphUI: {fileID: 327865699}
+  moneyAmountUI: {fileID: 1646837708}
+  stockPriceUI: {fileID: 479975008}
+  stockCountUI: {fileID: 578201523}
+  buyDollarAmountInput: {fileID: 6297197}
+  sellDollarAmountInput: {fileID: 0}
+  stockNameLabel: {fileID: 1255440736}
+--- !u!4 &712064070
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712064068}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 712.9381, y: 184.30301, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &739168049
 GameObject:
   m_ObjectHideFlags: 0
@@ -2282,10 +2334,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2127153819}
-        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
-        m_MethodName: BuySharesByDollarAmount
-        m_Mode: 6
+      - m_Target: {fileID: 712064069}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TriggerBuySharesByDollarAmount
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2955,9 +3007,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2127153819}
-        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
-        m_MethodName: BuyShares
+      - m_Target: {fileID: 712064069}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TriggerBuyWholeShares
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4352,6 +4404,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1300811892}
   m_CullTransparentMesh: 1
+--- !u!1 &1314710361
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1314710363}
+  - component: {fileID: 1314710362}
+  m_Layer: 0
+  m_Name: PlayerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1314710362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314710361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ed2a2658d2900e4e822645157c87bba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moneyAmount: 200
+  buyAmountInput: {fileID: 6297197}
+  sellAmountInput: {fileID: 942117767}
+--- !u!4 &1314710363
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314710361}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 541.514, y: 296.7093, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1389465223
 GameObject:
   m_ObjectHideFlags: 0
@@ -5874,10 +5973,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2127153819}
-        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
-        m_MethodName: BuySharesByDollarAmount
-        m_Mode: 6
+      - m_Target: {fileID: 712064069}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TriggerBuyMaxShares
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -6621,16 +6720,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0696f4d97a5ec45c69864f25e4779fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BuyLogPrefab: {fileID: 7083956161532583595, guid: 689ba4753723449fb828d56fb414851a, type: 3}
-  SellLogPrefab: {fileID: 70034320562784826, guid: 2d5cfda1ca6a44e8aaba604d9adfb608, type: 3}
-  contentPanel: {fileID: 1238173179}
-  moneyAmount: 200
-  moneyAmountUI: {fileID: 1646837708}
-  stockGraph: {fileID: 327865699}
-  stockPriceUI: {fileID: 479975008}
-  stockCountUI: {fileID: 578201523}
-  buyAmountInput: {fileID: 6297197}
-  sellAmountInput: {fileID: 942117767}
 --- !u!1 &2132927291
 GameObject:
   m_ObjectHideFlags: 0
@@ -6714,10 +6803,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2127153819}
-        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
-        m_MethodName: SellSharesByDollarAmount
-        m_Mode: 6
+      - m_Target: {fileID: 712064069}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TriggerSellMaxShares
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -6775,3 +6864,5 @@ SceneRoots:
   - {fileID: 2127153818}
   - {fileID: 283496529}
   - {fileID: 1137684504}
+  - {fileID: 1314710363}
+  - {fileID: 712064070}

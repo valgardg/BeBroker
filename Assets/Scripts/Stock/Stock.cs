@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class Stock
 {
@@ -7,7 +7,7 @@ public class Stock
     public float CurrentPrice { get; private set; }
     private List<StockEvent> activeEvents = new List<StockEvent>();
     public List<float> prices = new List<float>();
-    public List<GameObject> logEntries = new List<GameObject>();
+    public List<Transaction> logEntries = new List<Transaction>();
 
 
     public Stock(string name, float startingPrice)
@@ -30,7 +30,7 @@ public class Stock
 
     public void NextPrice()
     {
-        float basePercentageChange = Random.Range(-0.05f, 0.05f); // random walk
+        float basePercentageChange = UnityEngine.Random.Range(-0.05f, 0.05f); // random walk
 
         // Apply event impacts
         float eventPercentImpact = 0f;
