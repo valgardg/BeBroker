@@ -4,6 +4,7 @@ using TMPro;
 
 public class StockManager : MonoBehaviour
 {
+    public bool paused = false;
     public static StockManager Instance;
     public List<Stock> stocks = new List<Stock>();
     public Stock selectedStock;
@@ -26,6 +27,9 @@ public class StockManager : MonoBehaviour
 
     void Update()
     {
+        // pause updates
+        if (paused) { return; }
+
         timer += Time.deltaTime;
         if (timer >= updateInterval)
         {
@@ -64,9 +68,14 @@ public class StockManager : MonoBehaviour
 
     void InitializeStocks()
     {
-        stocks.Add(new Stock("Vallhalla Studios", 50f));
-        stocks.Add(new Stock("Visual Tyrant Games", 50f));
-        stocks.Add(new Stock("Super Spooky Studios", 50f));
+        stocks.Add(new Stock("Vallhalla Studios", 30f));
+        stocks.Add(new Stock("Visual Tyrant Games", 30f));
+        stocks.Add(new Stock("Super Spooky Studios", 30f));
         selectedStock = stocks[0];
+    }
+
+    public void SetPauseState(bool state)
+    {
+        paused = state;
     }
 }

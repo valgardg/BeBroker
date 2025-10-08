@@ -30,21 +30,24 @@ public class Stock
 
     public void NextPrice()
     {
-        float baseChange = Random.Range(-2f, 2f); // random walk
+        float basePercentageChange = Random.Range(-0.05f, 0.05f); // random walk
 
         // Apply event impacts
-        float eventImpact = 0f;
+        float eventPercentImpact = 0f;
         for (int i = activeEvents.Count - 1; i >= 0; i--)
         {
             StockEvent e = activeEvents[i];
-            eventImpact += e.Impact;
+            eventPercentImpact += e.Impact;
             e.TimeRemaining -= 1f; // tick down by 1 second (if you call once per second)
 
             if (e.IsExpired)
                 activeEvents.RemoveAt(i);
         }
 
-        CurrentPrice = Mathf.Max(1f, CurrentPrice + baseChange + eventImpact);
+        float totalPercentChange = basePercentageChange + eventPercentImpact;
+        // Debug.Log($"{totalPercentChange}% - {Name}");
+
+        CurrentPrice *= 1 + totalPercentChange;
         prices.Add(CurrentPrice);
     }
 

@@ -1,6 +1,20 @@
 [
-  { "text": "CEO wins Nobel Peace Prize", "impact": 2.0, "duration": 10.0 },
-  { "text": "hit with a regulatory fine", "impact": -3.0, "duration": 15.0 },
-  { "text": "releases better-than-expected earnings", "impact": 1.5, "duration": 8.0 },
-  { "text": "factory fire reduces output", "impact": -2.5, "duration": 12.0 }
+  { "text": "CEO wins Nobel Peace Prize", "impact": 0.018, "duration": 12.0 },
+  { "text": "hit with a regulatory fine", "impact": -0.020, "duration": 18.0 },
+  { "text": "releases better-than-expected earnings", "impact": 0.015, "duration": 10.0 },
+  { "text": "factory fire reduces output", "impact": -0.022, "duration": 14.0 },
+  { "text": "announces a new flagship product", "impact": 0.012, "duration": 10.0 },
+  { "text": "major investor increases stake", "impact": 0.010, "duration": 8.0 },
+  { "text": "CEO resigns unexpectedly", "impact": -0.025, "duration": 20.0 },
+  { "text": "launches aggressive marketing campaign", "impact": 0.008, "duration": 8.0 },
+  { "text": "faces class-action lawsuit", "impact": -0.028, "duration": 22.0 },
+  { "text": "wins government contract", "impact": 0.022, "duration": 15.0 },
+  { "text": "rumors of acquisition by larger rival", "impact": 0.025, "duration": 20.0 },
+  { "text": "suffers global supply chain disruption", "impact": -0.018, "duration": 15.0 },
+  { "text": "experiences positive analyst upgrade", "impact": 0.010, "duration": 7.0 },
+  { "text": "product recall issued", "impact": -0.015, "duration": 10.0 },
+  { "text": "partnered with major tech company", "impact": 0.018, "duration": 12.0 },
+  { "text": "has internal data breach reported", "impact": -0.020, "duration": 14.0 },
+  { "text": "experiences marketwide sector downturn impacts", "impact": -0.012, "duration": 10.0 },
+  { "text": "receives industry award for innovation", "impact": 0.013, "duration": 9.0 }
 ]

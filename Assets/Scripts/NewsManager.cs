@@ -7,6 +7,10 @@ public class NewsManager : MonoBehaviour
     public GameObject newsEventPrefab;
     public Transform newsContentPanel;
 
+    public float eventFreqLowerBound = 20f;
+    public float eventFreqUpperBound = 50f;
+    private float timeToNextEvent = 10f;
+
     StockManager stockManager;
 
     void Start()
@@ -27,13 +31,15 @@ public class NewsManager : MonoBehaviour
             NewsEntry newsEntry = FetchNewsEntry();
             string newsEventText = $"{chosenStock.Name} {newsEntry.text}";
 
-            StockEvent stockEvent = new(newsEventText, newsEntry.duration, newsEntry.impact);
+            float variation = Random.Range(0.9f, 1.1f);
+            StockEvent stockEvent = new(newsEventText, newsEntry.duration, newsEntry.impact * variation);
             stockManager.stocks[randomInt].AddEvent(stockEvent);
 
             TMP_Text textComponent = newsEvent.GetComponent<TMP_Text>();
             textComponent.text = newsEventText;
 
-            yield return new WaitForSeconds(3f);
+            timeToNextEvent = Random.Range(eventFreqLowerBound, eventFreqUpperBound);
+            yield return new WaitForSeconds(timeToNextEvent);
         }
     }
 
