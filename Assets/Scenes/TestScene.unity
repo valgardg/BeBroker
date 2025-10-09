@@ -2004,12 +2004,14 @@ MonoBehaviour:
   SellLogPrefab: {fileID: 70034320562784826, guid: 2d5cfda1ca6a44e8aaba604d9adfb608, type: 3}
   stockLogsPanel: {fileID: 1238173179}
   stockGraphUI: {fileID: 327865699}
+  stockCanvas: {fileID: 831198882}
   moneyAmountUI: {fileID: 1646837708}
   stockPriceUI: {fileID: 479975008}
   stockCountUI: {fileID: 578201523}
   buyDollarAmountInput: {fileID: 6297197}
-  sellDollarAmountInput: {fileID: 0}
+  sellDollarAmountInput: {fileID: 942117767}
   stockNameLabel: {fileID: 1255440736}
+  WeekEndPanelPrefab: {fileID: 3528434839304456870, guid: 3ff27ba6997ce824992cdcbec75753b8, type: 3}
 --- !u!4 &712064070
 Transform:
   m_ObjectHideFlags: 0
@@ -4434,8 +4436,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moneyAmount: 200
-  buyAmountInput: {fileID: 6297197}
-  sellAmountInput: {fileID: 942117767}
 --- !u!4 &1314710363
 Transform:
   m_ObjectHideFlags: 0
@@ -6720,6 +6720,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0696f4d97a5ec45c69864f25e4779fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  secondsPerDay: 5
+  currentDay: 1
+  currentWeek: 1
 --- !u!1 &2132927291
 GameObject:
   m_ObjectHideFlags: 0

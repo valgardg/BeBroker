@@ -26,7 +26,7 @@ public class StockManager : MonoBehaviour
 
     void Start()
     {
-
+        GameManager.Instance.OnWeekEnd += () => SetPauseState(true);
     }
 
     void Update()

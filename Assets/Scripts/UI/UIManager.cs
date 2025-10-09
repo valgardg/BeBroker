@@ -20,12 +20,14 @@ public class UIManager : MonoBehaviour
     public GameObject SellLogPrefab;
     public Transform stockLogsPanel;
     public StockGraphUI stockGraphUI;
+    public Canvas stockCanvas;
     public TMP_Text moneyAmountUI;
     public TMP_Text stockPriceUI;
     public TMP_Text stockCountUI;
     public TMP_InputField buyDollarAmountInput;
     public TMP_InputField sellDollarAmountInput;
     public TMP_Text stockNameLabel;
+    public GameObject WeekEndPanelPrefab;
 
     private Dictionary<Stock, List<GameObject>> stockLogs = new Dictionary<Stock, List<GameObject>>();
 
@@ -44,6 +46,8 @@ public class UIManager : MonoBehaviour
         // subscribe to stock manager events
         StockManager.Instance.OnSelectStock += UpdateDisplayedStock;
         StockManager.Instance.OnStockPriceChange += UpdateStockPrice;
+        // subscribe to game manager events
+        GameManager.Instance.OnWeekEnd += DisplayWeekEndPanel;
     }
 
     public void TriggerBuyWholeShares(int amount)
@@ -130,6 +134,11 @@ public class UIManager : MonoBehaviour
     private void EnsureStockExists(Stock stock)
     {
         if (!stockLogs.ContainsKey(stock)) stockLogs.Add(stock, new List<GameObject>());
+    }
+
+    private void DisplayWeekEndPanel()
+    {
+        Instantiate(WeekEndPanelPrefab, stockCanvas.transform);
     }
 
 }
