@@ -110,4 +110,15 @@ public class PlayerManager : MonoBehaviour
     {
         return stockCounts[stock];
     }
+
+    public float CalculatePlayerValue()
+    {
+        float totalValue = moneyAmount;
+        foreach (var stockPair in stockCounts)
+        {
+            totalValue += stockPair.Key.CurrentPrice * stockPair.Value;
+        }
+
+        return totalValue;
+    }
 }

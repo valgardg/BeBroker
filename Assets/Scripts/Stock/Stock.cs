@@ -24,7 +24,6 @@ public class Stock
 
     public void AddEvent(StockEvent e)
     {
-        Debug.Log("adding new event");
         activeEvents.Add(e);
     }
 

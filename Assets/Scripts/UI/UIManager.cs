@@ -27,6 +27,7 @@ public class UIManager : MonoBehaviour
     public TMP_InputField buyDollarAmountInput;
     public TMP_InputField sellDollarAmountInput;
     public TMP_Text stockNameLabel;
+    public TMP_Text currentDayUi;
     public GameObject WeekEndPanelPrefab;
 
     private Dictionary<Stock, List<GameObject>> stockLogs = new Dictionary<Stock, List<GameObject>>();
@@ -47,6 +48,7 @@ public class UIManager : MonoBehaviour
         StockManager.Instance.OnSelectStock += UpdateDisplayedStock;
         StockManager.Instance.OnStockPriceChange += UpdateStockPrice;
         // subscribe to game manager events
+        GameManager.Instance.OnDayStart += UpdateCurrentDayUI; 
         GameManager.Instance.OnWeekEnd += DisplayWeekEndPanel;
     }
 
@@ -136,9 +138,14 @@ public class UIManager : MonoBehaviour
         if (!stockLogs.ContainsKey(stock)) stockLogs.Add(stock, new List<GameObject>());
     }
 
+    private void UpdateCurrentDayUI(int day)
+    {
+        currentDayUi.text = "Day " + day.ToString();
+    }
+
     private void DisplayWeekEndPanel()
     {
-        Instantiate(WeekEndPanelPrefab, stockCanvas.transform);
+        WeekEndPanelPrefab.GetComponent<WeekOverviewPanel>().OpenPanel();
     }
 
 }

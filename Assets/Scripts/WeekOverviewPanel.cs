@@ -3,12 +3,19 @@ using TMPro;
 
 public class WeekOverviewPanel : MonoBehaviour
 {
-    public TMP_Text stockPriceUI;
+    public TMP_Text weeklyProfitUi;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private float startOfWeekAmount = 200f;
+
+    void Awake()
+    {
+        gameObject.transform.position = Vector3.zero;
+        gameObject.SetActive(false);
+    }
+
     void Start()
     {
-        stockPriceUI.text = (PlayerManager.Instance.moneyAmount - 200).ToString("F2");
+        
     }
 
     // Update is called once per frame
@@ -17,8 +24,17 @@ public class WeekOverviewPanel : MonoBehaviour
 
     }
 
+    public void OpenPanel()
+    {
+        gameObject.SetActive(true);
+        float weeklyProfit = PlayerManager.Instance.CalculatePlayerValue() - startOfWeekAmount;
+        weeklyProfitUi.text = "$" + weeklyProfit.ToString("F2");
+        startOfWeekAmount = weeklyProfit;
+    }
+
     public void ClosePanel()
     {
-        Destroy(gameObject);
+        gameObject.SetActive(false);
+        GameManager.Instance.UnPauseTime();
     }
 }

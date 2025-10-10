@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     private bool runTime = true;
 
     // Events you can subscribe to (e.g. from other scripts)
+    public event Action<int> OnDayStart;
     public event Action OnDayEnd;
     public event Action OnWeekEnd;
 
@@ -59,16 +60,29 @@ public class GameManager : MonoBehaviour
             currentDay = 1;
             currentWeek++;
         }
+        
+        // ui updates
+        OnDayStart?.Invoke(currentDay);
     }
 
     void EndWeek()
     {
-        runTime = false;
+        PauseTime();
         OnWeekEnd?.Invoke();
         Debug.Log($"Week {currentWeek} ended.");
 
         // Example weekly logic
         PayWeeklyInterest();
+    }
+
+    void PauseTime()
+    {
+        runTime = false;
+    }
+
+    public void UnPauseTime()
+    {
+        runTime = true;
     }
 
     void PayWeeklyInterest()
