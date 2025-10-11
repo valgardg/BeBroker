@@ -55,9 +55,13 @@ public class StockGraphUI : MaskableGraphic
 
     protected override void Start()
     {
-        base.Awake();
+        base.Start(); // or just remove this line altogether
         stockManager = StockManager.Instance;
-        stockManager.OnStockPriceChange += price => SetVerticesDirty();
+
+        if (stockManager != null)
+            stockManager.OnStockPriceChange += price => SetVerticesDirty();
+        else
+            Debug.LogError("StockManager.Instance is null when StockGraphUI.Start() runs!");
     }
 
     // void Update()

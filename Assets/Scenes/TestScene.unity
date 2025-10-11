@@ -6985,7 +6985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0696f4d97a5ec45c69864f25e4779fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  secondsPerDay: 4
+  secondsPerDay: 4.5
   currentDay: 1
   currentWeek: 1
 --- !u!1 &2132927291
