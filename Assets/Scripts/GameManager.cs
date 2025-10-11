@@ -17,6 +17,8 @@ public class GameManager : MonoBehaviour
     public event Action<int> OnDayStart;
     public event Action OnDayEnd;
     public event Action OnWeekEnd;
+    public event Action OnPauseTime;
+    public event Action OnUnpauseTime;
 
     void Awake()
     {
@@ -60,7 +62,7 @@ public class GameManager : MonoBehaviour
             currentDay = 1;
             currentWeek++;
         }
-        
+
         // ui updates
         OnDayStart?.Invoke(currentDay);
     }
@@ -78,11 +80,13 @@ public class GameManager : MonoBehaviour
     void PauseTime()
     {
         runTime = false;
+        OnPauseTime?.Invoke();
     }
 
-    public void UnPauseTime()
+    public void UnpauseTime()
     {
         runTime = true;
+        OnUnpauseTime?.Invoke();
     }
 
     void PayWeeklyInterest()

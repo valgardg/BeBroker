@@ -26,7 +26,8 @@ public class StockManager : MonoBehaviour
 
     void Start()
     {
-        GameManager.Instance.OnWeekEnd += () => SetPauseState(true);
+        GameManager.Instance.OnPauseTime += () => SetPauseState(true);
+        GameManager.Instance.OnUnpauseTime += () => SetPauseState(false);
     }
 
     void Update()
@@ -63,7 +64,7 @@ public class StockManager : MonoBehaviour
         selectedStock = stocks[0];
     }
 
-    public void SetPauseState(bool state)
+    private void SetPauseState(bool state)
     {
         paused = state;
     }

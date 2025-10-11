@@ -9,13 +9,13 @@ public class WeekOverviewPanel : MonoBehaviour
 
     void Awake()
     {
-        gameObject.transform.position = Vector3.zero;
+        gameObject.GetComponent<RectTransform>().anchoredPosition3D = Vector3.zero;
         gameObject.SetActive(false);
     }
 
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -27,14 +27,15 @@ public class WeekOverviewPanel : MonoBehaviour
     public void OpenPanel()
     {
         gameObject.SetActive(true);
-        float weeklyProfit = PlayerManager.Instance.CalculatePlayerValue() - startOfWeekAmount;
+        float playerValue = PlayerManager.Instance.CalculatePlayerValue();
+        float weeklyProfit = playerValue - startOfWeekAmount;
         weeklyProfitUi.text = "$" + weeklyProfit.ToString("F2");
-        startOfWeekAmount = weeklyProfit;
+        startOfWeekAmount = playerValue;
     }
 
     public void ClosePanel()
     {
         gameObject.SetActive(false);
-        GameManager.Instance.UnPauseTime();
+        GameManager.Instance.UnpauseTime();
     }
 }

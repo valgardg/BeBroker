@@ -2200,7 +2200,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6314755931545172591, guid: 3ff27ba6997ce824992cdcbec75753b8, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -1788
       objectReference: {fileID: 0}
     - target: {fileID: 6314755931545172591, guid: 3ff27ba6997ce824992cdcbec75753b8, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -6985,7 +6985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0696f4d97a5ec45c69864f25e4779fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  secondsPerDay: 3.09
+  secondsPerDay: 4
   currentDay: 1
   currentWeek: 1
 --- !u!1 &2132927291

@@ -42,7 +42,7 @@ public class StockGraphUI : MaskableGraphic
         for (int i = 0; i < visible.Count; i++)
         {
             float normalizedY = (visible[i] - minPrice) / range;
-            Vector2 newPoint = new Vector2(r.xMin + i * stepX, r.yMin + normalizedY * height);
+            Vector2 newPoint = new(r.xMin + i * stepX, r.yMin + normalizedY * height);
 
             Color lineColor = newPoint.y > prevPoint.y ? Color.green : Color.red;
 
@@ -57,17 +57,18 @@ public class StockGraphUI : MaskableGraphic
     {
         base.Awake();
         stockManager = StockManager.Instance;
+        stockManager.OnStockPriceChange += price => SetVerticesDirty();
     }
 
-    void Update()
-    {
-        redrawTimer += Time.deltaTime;
-        if (redrawTimer >= redrawInterval)
-        {
-            redrawTimer = 0f;
-            SetVerticesDirty(); // redraw the graph
-        }
-    }
+    // void Update()
+    // {
+    //     redrawTimer += Time.deltaTime;
+    //     if (redrawTimer >= redrawInterval)
+    //     {
+    //         redrawTimer = 0f;
+    //         SetVerticesDirty(); // redraw the graph
+    //     }
+    // }
 
     void DrawLine(VertexHelper vh, Vector2 p1, Vector2 p2, float thickness, Color col)
     {
