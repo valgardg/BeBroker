@@ -8,7 +8,6 @@ public class StockGraphUI : MaskableGraphic
     public int maxPoints = 50;   // number of visible points
     public float yPadding = 10f; // extra space at top/bottom
     public float redrawInterval = 1f; // match stock tick interval
-    private float redrawTimer = 0f;
 
     private StockManager stockManager;
 
@@ -33,7 +32,7 @@ public class StockGraphUI : MaskableGraphic
 
         float minPrice = Mathf.Min(visible.ToArray());
         float maxPrice = Mathf.Max(visible.ToArray());
-        float range = Mathf.Max(1f, (maxPrice - minPrice) + yPadding);
+        float range = Mathf.Max(1f, maxPrice - minPrice + yPadding);
 
         float stepX = width / (maxPoints - 1);
 
@@ -63,16 +62,6 @@ public class StockGraphUI : MaskableGraphic
         else
             Debug.LogError("StockManager.Instance is null when StockGraphUI.Start() runs!");
     }
-
-    // void Update()
-    // {
-    //     redrawTimer += Time.deltaTime;
-    //     if (redrawTimer >= redrawInterval)
-    //     {
-    //         redrawTimer = 0f;
-    //         SetVerticesDirty(); // redraw the graph
-    //     }
-    // }
 
     void DrawLine(VertexHelper vh, Vector2 p1, Vector2 p2, float thickness, Color col)
     {
